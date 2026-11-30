@@ -901,6 +901,8 @@ function check(cmd, {
     }
     if (path.basename(t[0]).replace(/\.exe$/i, '') !== 'git') continue
     const call = gitCall(t, cwd, c.depth === 0 ? gitEnv(prepared.slice(c.s, c.e)) : {})
+    // path.basename splits on a backslash on Windows and shell.bin does not, so the two can disagree on a word like git\"
+    if (!call) continue
     const dir = call.dir
     const rest = call.sub ? [call.sub, ...call.args] : []
     // git worktree remove --force: checked on every platform (see rm-through-link above)
