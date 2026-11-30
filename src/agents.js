@@ -90,6 +90,13 @@ const AGENTS = {
     dirs: ['.config/goose', '.local/share/goose'],
     homeEnv: 'GOOSE_PATH_ROOT',
   },
+  crush: {
+    label: 'Crush',
+    // a native binary; the npm package (@charmland/crush) starts it from node run-crush.js, and that outer node process is the root
+    match: p => nameIs(p, /^crush(?:\.exe)?$/i) || (RUNTIME.test(p.name) && /@charmland[\\/]crush[\\/]/.test(p.cmd)),
+    dirs: ['.config/crush', '.local/share/crush'],
+    homeEnv: 'CRUSH_GLOBAL_CONFIG',
+  },
   aider: {
     label: 'Aider',
     // Python console scripts show the interpreter first on some platforms.

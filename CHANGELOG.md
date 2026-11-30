@@ -5,6 +5,7 @@
 ### Added
 
 - Bulkhead recognizes Goose CLI sessions in status and session ownership checks.
+- Bulkhead recognizes Crush CLI sessions in status and session ownership checks.
 
 ## 0.5.2 - 2026-11-21
 
