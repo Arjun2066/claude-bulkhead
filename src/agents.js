@@ -90,6 +90,11 @@ const AGENTS = {
     dirs: ['.config/goose', '.local/share/goose'],
     homeEnv: 'GOOSE_PATH_ROOT',
   },
+  kilo: {
+    label: 'Kilo Code',
+    match: p => nameIs(p, /^kilo(?:\.exe)?$/i),
+    dirs: ['.config/kilo', '.local/share/kilo'],
+  },
   crush: {
     label: 'Crush',
     // a native binary; the npm package (@charmland/crush) starts it from node run-crush.js, and that outer node process is the root

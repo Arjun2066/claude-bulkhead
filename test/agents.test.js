@@ -71,6 +71,10 @@ const SHAPES = {
     proc(1, 0, 'goose', 'goose run -t "fix the build"'),
     proc(1, 0, 'goose.exe', '"C:\\Users\\dev\\.local\\bin\\goose.exe"'),
   ],
+  kilo: [
+    proc(1, 0, 'kilo', '/home/dev/.local/bin/kilo'),
+    proc(1, 0, 'kilo.exe', '"C:\\Users\\dev\\.local\\bin\\kilo.exe"'),
+  ],
   crush: [
     proc(1, 0, 'crush', '/opt/homebrew/bin/crush'),
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@charmland/crush/run-crush.js'),
@@ -121,6 +125,7 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'node', 'node /home/dev/pi'),
     proc(1, 0, 'pip', 'pip install pi'),
     proc(1, 0, 'python3', 'python3 pi.py'),
+    proc(1, 0, 'kilocode-helper', 'kilocode-helper --serve'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -150,6 +155,9 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.pi/agent', '/home/dev/.qwen']), {}), ['pi', 'qwen'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/pi-agent']), { PI_CODING_AGENT_DIR: '/work/pi-agent' }), ['pi'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.pi']), {}), [], 'a .pi folder alone is not Pi')
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.config/kilo']), {}), ['kilo'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.local/share/kilo']), {}), ['kilo'])
+  assert.deepStrictEqual(installedAgents(home, has(['/xdg/kilo']), { XDG_CONFIG_HOME: '/xdg' }), ['kilo'])
 })
 
 test('a launcher and the program it starts are one session, at the outer process', () => {
