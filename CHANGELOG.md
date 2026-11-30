@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Bulkhead recognizes Kilo Code CLI sessions in status and session ownership checks.
+
 ## 0.5.3 - 2026-11-30
 
 ### Added
