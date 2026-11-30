@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.5.3 - 2026-11-30
 
 ### Added
 
 - Bulkhead recognizes Goose CLI sessions in status and session ownership checks.
 - Bulkhead recognizes Crush CLI sessions in status and session ownership checks.
+
+### Fixed
+
+- On Windows a command that starts with a word such as `git\"` made the basics check throw. Bulkhead now skips it like any other word that is not git.
 
 ## 0.5.2 - 2026-11-21
 
